@@ -1,7 +1,6 @@
 import { Link, useLocation } from "react-router";
 import { ShoppingCart, User, Search, Menu, X } from "lucide-react";
 import { useState } from "react";
-import { Button } from "./ui/button";
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -15,92 +14,124 @@ export function Navbar() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-white border-b border-[#E5E5E5]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-[#0072CE] flex items-center justify-center rounded">
-              <span className="text-white font-bold">E</span>
+    <nav className="sticky top-0 z-50 bg-[#ececec] py-4">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+        <div className="rounded-full bg-[#dccdbd] px-4 py-3 md:px-8 md:py-4">
+          <div className="flex items-center gap-3 md:gap-6">
+            {/* Logo */}
+            <Link to="/" className="flex shrink-0 items-center space-x-2">
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ca7545] md:h-9 md:w-9">
+                <span className="font-bold text-white">E</span>
+              </div>
+              <span className="text-xl font-bold text-[#3f3b38]">Electropal</span>
+            </Link>
+
+            {/* Desktop Navigation */}
+            <div className="hidden flex-1 justify-center md:flex">
+              <div className="flex items-center gap-10">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.path}
+                    to={link.path}
+                    className={`text-[15px] transition-colors ${
+                      location.pathname === link.path
+                        ? "text-[#ca7545]"
+                        : "text-[#4c4844] hover:text-[#ca7545]"
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+              </div>
             </div>
-            <span className="text-xl font-bold text-[#0A0A0A]">Electropal</span>
-          </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`transition-colors ${
-                  location.pathname === link.path
-                    ? "text-[#0072CE]"
-                    : "text-[#0A0A0A] hover:text-[#0072CE]"
-                }`}
+            {/* Desktop Icons */}
+            <div className="ml-auto hidden items-center gap-2 rounded-full bg-[#ca7545] p-1.5 md:flex">
+              <button
+                type="button"
+                className="grid h-8 w-8 place-items-center rounded-full bg-white text-[#ca7545] transition-colors hover:bg-[#f5ede7]"
+                aria-label="Search"
               >
-                {link.name}
-              </Link>
-            ))}
-          </div>
+                <Search className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                className="grid h-8 w-8 place-items-center rounded-full bg-white text-[#ca7545] transition-colors hover:bg-[#f5ede7]"
+                aria-label="User account"
+              >
+                <User className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                className="relative grid h-8 w-8 place-items-center rounded-full bg-white text-[#ca7545] transition-colors hover:bg-[#f5ede7]"
+                aria-label="Cart"
+              >
+                <ShoppingCart className="h-4 w-4" />
+                <span className="absolute -right-1 -top-1 grid h-4 w-4 place-items-center rounded-full bg-[#3f3b38] text-[10px] text-white">
+                  0
+                </span>
+              </button>
+            </div>
 
-          {/* Desktop Icons */}
-          <div className="hidden md:flex items-center space-x-4">
-            <button className="p-2 hover:bg-[#F2F2F2] rounded-full transition-colors">
-              <Search className="w-5 h-5 text-[#0A0A0A]" />
-            </button>
-            <button className="p-2 hover:bg-[#F2F2F2] rounded-full transition-colors">
-              <User className="w-5 h-5 text-[#0A0A0A]" />
-            </button>
-            <button className="p-2 hover:bg-[#F2F2F2] rounded-full transition-colors relative">
-              <ShoppingCart className="w-5 h-5 text-[#0A0A0A]" />
-              <span className="absolute top-0 right-0 w-4 h-4 bg-[#0072CE] text-white text-xs flex items-center justify-center rounded-full">
-                0
-              </span>
+            {/* Mobile Menu Button */}
+            <button
+              type="button"
+              className="ml-auto grid h-9 w-9 place-items-center rounded-full bg-[#ca7545] text-white md:hidden"
+              aria-label="Toggle menu"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
             </button>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? (
-              <X className="w-6 h-6 text-[#0A0A0A]" />
-            ) : (
-              <Menu className="w-6 h-6 text-[#0A0A0A]" />
-            )}
-          </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#E5E5E5] bg-white">
-          <div className="px-4 py-4 space-y-3">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`block py-2 transition-colors ${
-                  location.pathname === link.path
-                    ? "text-[#0072CE]"
-                    : "text-[#0A0A0A]"
-                }`}
-                onClick={() => setMobileMenuOpen(false)}
+        <div className="mx-auto mt-3 max-w-[1320px] px-4 sm:px-6 lg:px-8 md:hidden">
+          <div className="rounded-2xl bg-[#dccdbd] px-4 py-4">
+            <div className="space-y-2">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`block rounded-lg px-3 py-2 text-sm transition-colors ${
+                    location.pathname === link.path
+                      ? "bg-[#ca7545] text-white"
+                      : "text-[#4c4844] hover:bg-[#e9ddcf]"
+                  }`}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
+            <div className="mt-4 flex items-center gap-2 border-t border-[#cdbdaa] pt-4">
+              <button
+                type="button"
+                className="grid h-8 w-8 place-items-center rounded-full bg-white text-[#ca7545]"
+                aria-label="Search"
               >
-                {link.name}
-              </Link>
-            ))}
-            <div className="flex items-center space-x-4 pt-4 border-t border-[#E5E5E5]">
-              <button className="p-2 hover:bg-[#F2F2F2] rounded-full">
-                <Search className="w-5 h-5 text-[#0A0A0A]" />
+                <Search className="h-4 w-4" />
               </button>
-              <button className="p-2 hover:bg-[#F2F2F2] rounded-full">
-                <User className="w-5 h-5 text-[#0A0A0A]" />
+              <button
+                type="button"
+                className="grid h-8 w-8 place-items-center rounded-full bg-white text-[#ca7545]"
+                aria-label="User account"
+              >
+                <User className="h-4 w-4" />
               </button>
-              <button className="p-2 hover:bg-[#F2F2F2] rounded-full relative">
-                <ShoppingCart className="w-5 h-5 text-[#0A0A0A]" />
-                <span className="absolute top-0 right-0 w-4 h-4 bg-[#0072CE] text-white text-xs flex items-center justify-center rounded-full">
+              <button
+                type="button"
+                className="relative grid h-8 w-8 place-items-center rounded-full bg-white text-[#ca7545]"
+                aria-label="Cart"
+              >
+                <ShoppingCart className="h-4 w-4" />
+                <span className="absolute -right-1 -top-1 grid h-4 w-4 place-items-center rounded-full bg-[#3f3b38] text-[10px] text-white">
                   0
                 </span>
               </button>

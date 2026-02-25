@@ -1,5 +1,4 @@
 import { Link } from "react-router";
-import { useState } from "react";
 import {
   Zap,
   Lightbulb,
@@ -10,9 +9,7 @@ import {
   Headphones,
   ShieldCheck,
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  ArrowDown,
+  ArrowUpRight,
 } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { ProductCard } from "../components/ProductCard";
@@ -20,34 +17,8 @@ import { products } from "../data/products";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 
 export function HomePage() {
-  const heroSlides = [
-    {
-      src: "https://images.unsplash.com/photo-1741666998073-7df07563d4d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwb3dlciUyMGV4dGVuc2lvbiUyMGNhYmxlJTIwd2hpdGUlMjBiYWNrZ3JvdW5kfGVufDF8fHx8MTc3MTk5ODYzOXww&ixlib=rb-4.1.0&q=80&w=1600&utm_source=figma&utm_medium=referral",
-      alt: "Power extension cable setup",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1624272673361-335d488ef9f7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxVU0IlMjBjaGFyZ2VyJTIwd2hpdGUlMjBiYWNrZ3JvdW5kJTIwcHJvZHVjdHxlbnwxfHx8fDE3NzE5OTg2Mzd8MA&ixlib=rb-4.1.0&q=80&w=1600&utm_source=figma&utm_medium=referral",
-      alt: "Charging cable and adapter setup",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1715433807693-138d921ef529?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzb2xhciUyMHBhbmVsJTIwaW52ZXJ0ZXIlMjB3aGl0ZSUyMGJhY2tncm91bmR8ZW58MXx8fHwxNzcxOTk4NjM2fDA&ixlib=rb-4.1.0&q=80&w=1600&utm_source=figma&utm_medium=referral",
-      alt: "Electrical wiring and power system hardware",
-    },
-  ];
-  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
-  const activeHeroImage = heroSlides[activeHeroSlide];
-
-  const handlePrevHeroSlide = () => {
-    setActiveHeroSlide((current) =>
-      current === 0 ? heroSlides.length - 1 : current - 1,
-    );
-  };
-
-  const handleNextHeroSlide = () => {
-    setActiveHeroSlide((current) =>
-      current === heroSlides.length - 1 ? 0 : current + 1,
-    );
-  };
+  const heroImage =
+    "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1400&q=80";
 
   const newArrivals = products.filter((p) => p.isNew).slice(0, 4);
 
@@ -84,118 +55,52 @@ export function HomePage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="bg-white pt-0 pb-6 md:pt-0 md:pb-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden bg-white shadow-[0_24px_45px_-38px_rgba(21,41,35,0.55)]">
-            <div className="relative hidden min-h-[420px] md:block">
-              <div className="absolute right-0 top-0 h-full w-[84%] bg-white">
-                <ImageWithFallback
-                  src={activeHeroImage.src}
-                  alt={activeHeroImage.alt}
-                  className="h-full w-full object-cover object-center"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-
-              <div className="absolute left-0 top-1/2 z-10 w-[34%] max-w-[390px] -translate-y-1/2 bg-white/95 px-7 py-8 lg:w-[31%] lg:px-8 lg:py-10">
-                <div
-                  className="mb-5 grid w-fit grid-cols-6 gap-1"
-                  aria-hidden="true"
-                >
-                  {Array.from({ length: 24 }).map((_, index) => (
-                    <span
-                      key={index}
-                      className="h-1.5 w-1.5 rounded-full bg-[#1f2e2d]/80"
-                    />
-                  ))}
-                </div>
-                <h1 className="mb-4 text-3xl leading-[1.05] text-[#173c39] lg:text-[2.3rem]">
-                  Graphic Studio Hardware &amp; Software
-                </h1>
-                <p className="max-w-sm text-sm leading-6 text-[#4f5d5a]">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  diam nonummy nibh euismod tincidunt.
-                </p>
-              </div>
-
-              <div className="absolute right-5 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-2">
-                <button
-                  type="button"
-                  className="grid h-9 w-9 place-items-center bg-white/85 text-[#1f2e2d] transition-colors hover:bg-white"
-                  aria-label="Previous slide"
-                  onClick={handlePrevHeroSlide}
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  className="grid h-9 w-9 place-items-center bg-white/85 text-[#1f2e2d] transition-colors hover:bg-white"
-                  aria-label="Next slide"
-                  onClick={handleNextHeroSlide}
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-
-              <button
-                type="button"
-                className="absolute bottom-5 right-5 z-20 grid h-10 w-10 place-items-center bg-white/90 text-[#1f2e2d] transition-colors hover:bg-white"
-                aria-label="Scroll down"
-              >
-                <ArrowDown className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="md:hidden">
-              <ImageWithFallback
-                src={activeHeroImage.src}
-                alt={activeHeroImage.alt}
-                className="h-56 w-full object-cover object-center"
-                referrerPolicy="no-referrer"
+      <section className="bg-[#ececec] py-5 md:py-7">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+          <div className="rounded-[26px] bg-[#f2f0ee] p-4 md:p-6">
+            <div className="relative overflow-hidden rounded-[20px] bg-[#ddcfc2]">
+              <div
+                className="pointer-events-none absolute -right-28 -top-24 h-[520px] w-[520px] rounded-full border-[62px] border-[#e9dbcd]/65"
+                aria-hidden="true"
               />
-              <div className="bg-white px-6 py-8">
-                <div
-                  className="mb-6 grid w-fit grid-cols-6 gap-1"
-                  aria-hidden="true"
-                >
-                  {Array.from({ length: 24 }).map((_, index) => (
-                    <span
-                      key={index}
-                      className="h-1.5 w-1.5 rounded-full bg-[#1f2e2d]/80"
-                    />
-                  ))}
+              <div
+                className="pointer-events-none absolute -right-20 bottom-[-180px] h-[500px] w-[500px] rounded-full border-[56px] border-[#eadfd3]/55"
+                aria-hidden="true"
+              />
+
+              <div className="grid min-h-[480px] md:grid-cols-[1.05fr_0.95fr]">
+                <div className="relative z-10 flex items-center px-6 py-9 md:px-10 lg:px-14">
+                  <div className="max-w-[560px]">
+                    <h1 className="mb-6 text-4xl leading-[1.08] text-[#4f4d4b] md:text-6xl">
+                      Care where science and empathy walk side by side
+                    </h1>
+                    <p className="mb-8 text-lg leading-8 text-[#6b6560]">
+                      We help homes and businesses with safe, modern electrical
+                      solutions backed by technical rigor and human support.
+                    </p>
+                    <Link
+                      to="/contact"
+                      className="inline-flex items-center gap-3 rounded-full bg-[#ca7545] px-3 py-2 text-base text-white transition-colors hover:bg-[#b9683e] md:px-6 md:py-3"
+                    >
+                      <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-[#ca7545]">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                      Book a consultation
+                    </Link>
+                  </div>
                 </div>
-                <h1 className="mb-4 text-3xl leading-tight text-[#173c39]">
-                  Graphic Studio Hardware &amp; Software
-                </h1>
-                <p className="text-sm leading-6 text-[#4f5d5a]">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed
-                  diam nonummy nibh euismod tincidunt.
-                </p>
-                <div className="mt-6 flex items-center gap-2">
-                  <button
-                    type="button"
-                    className="grid h-9 w-9 place-items-center border border-[#d2d9d6] text-[#1f2e2d]"
-                    aria-label="Previous slide"
-                    onClick={handlePrevHeroSlide}
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    className="grid h-9 w-9 place-items-center border border-[#d2d9d6] text-[#1f2e2d]"
-                    aria-label="Next slide"
-                    onClick={handleNextHeroSlide}
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    className="ml-auto grid h-9 w-9 place-items-center border border-[#d2d9d6] text-[#1f2e2d]"
-                    aria-label="Scroll down"
-                  >
-                    <ArrowDown className="h-4 w-4" />
-                  </button>
+
+                <div className="relative min-h-[360px]">
+                  <ImageWithFallback
+                    src={heroImage}
+                    alt="Professional consultant portrait"
+                    className="h-full w-full object-cover object-center md:object-right"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#ddcfc2] to-transparent"
+                    aria-hidden="true"
+                  />
                 </div>
               </div>
             </div>
